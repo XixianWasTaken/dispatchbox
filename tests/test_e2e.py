@@ -3,7 +3,6 @@
 import hashlib
 import hmac
 import json
-import os
 import stat
 import tempfile
 import threading
@@ -15,7 +14,7 @@ from pathlib import Path
 
 from dispatchbox.hub import Hub
 from dispatchbox.server import serve
-from dispatchbox.worker import WorkerConfig, resolve_cwd, run_task, serve_worker, HubClient
+from dispatchbox.worker import WorkerConfig, resolve_cwd, serve_worker
 from tests.helpers import write_rules
 
 TOKEN = "test-token-123"
