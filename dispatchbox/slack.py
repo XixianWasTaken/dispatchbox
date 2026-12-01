@@ -12,11 +12,14 @@ import json
 import logging
 import re
 import time
-from typing import Any
+from typing import TYPE_CHECKING, Any, Callable
 from urllib.parse import parse_qs
 
 from .chat import (ChatAdapter, ChatError, Response, answer_text, decided_line, decision_text, empty_response,
                    http_json, in_background, json_response, status_line)
+
+if TYPE_CHECKING:
+    from .hub import Hub
 
 log = logging.getLogger("dispatchbox.slack")
 
@@ -41,8 +44,8 @@ def sign(secret: str, timestamp: str, body: bytes) -> str:
 class SlackAdapter(ChatAdapter):
     name = "slack"
 
-    def __init__(self, hub, bot_token: str, signing_secret: str, api_base: str = "https://slack.com/api",
-                 clock=time.time):
+    def __init__(self, hub: "Hub", bot_token: str, signing_secret: str, api_base: str = "https://slack.com/api",
+                 clock: Callable[[], float] = time.time):
         super().__init__(hub)
         self.bot_token = bot_token
         self.signing_secret = signing_secret

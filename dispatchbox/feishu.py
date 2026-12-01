@@ -18,11 +18,14 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from .chat import (ChatAdapter, ChatError, Response, answer_text, decided_line, decision_text, http_json,
                    in_background, json_response, status_line)
 from .net import ssl_context
+
+if TYPE_CHECKING:
+    from .hub import Hub
 
 log = logging.getLogger("dispatchbox.feishu")
 
@@ -58,7 +61,7 @@ def encryption_available() -> bool:
 class FeishuAdapter(ChatAdapter):
     name = "feishu"
 
-    def __init__(self, hub, app_id: str, app_secret: str, verification_token: str, encrypt_key: str = "",
+    def __init__(self, hub: "Hub", app_id: str, app_secret: str, verification_token: str, encrypt_key: str = "",
                  api_base: str = API_BASE, token_url: str = TOKEN_URL):
         super().__init__(hub)
         if encrypt_key and not encryption_available():
