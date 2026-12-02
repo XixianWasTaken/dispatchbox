@@ -87,6 +87,7 @@ def _migrate(conn: sqlite3.Connection) -> None:
 
 
 def row_to_dict(row: sqlite3.Row | None) -> dict[str, Any] | None:
+    """A row as a plain dict, with the JSON text columns decoded. A value that is not valid JSON stays a string."""
     if row is None:
         return None
     d = dict(row)
