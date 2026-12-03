@@ -28,6 +28,13 @@ class CronTest(unittest.TestCase):
         self.assertTrue(c.matches(datetime(2026, 1, 1, 12, 10)))
         self.assertFalse(c.matches(datetime(2026, 1, 1, 13, 10)))
 
+    def test_stepped_range(self):
+        c = Cron("10-30/10 * * * *")
+        for minute in (10, 20, 30):
+            self.assertTrue(c.matches(datetime(2026, 1, 1, 0, minute)), minute)
+        for minute in (0, 15, 40):
+            self.assertFalse(c.matches(datetime(2026, 1, 1, 0, minute)), minute)
+
     def test_rejects_bad(self):
         for bad in ("* * * *", "60 * * * *", "*/0 * * * *", "5-1 * * * *"):
             with self.assertRaises(ValueError, msg=bad):
