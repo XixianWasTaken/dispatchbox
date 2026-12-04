@@ -50,6 +50,9 @@ def render(template: str, ctx: dict[str, Any]) -> str:
 
 
 def normalize_event(raw: dict[str, Any]) -> dict[str, Any]:
+    """Validate an incoming event and fill in defaults, including a dedupe_key when the sender gave none.
+
+    The key is source:type:subject, or a hash of the whole event when there is no subject."""
     if not isinstance(raw, dict):
         raise ValueError("event must be a JSON object")
     for key in ("source", "type"):
