@@ -105,6 +105,7 @@ class HubClient:
 
 
 def resolve_cwd(raw: str, allow_dirs: list[str]) -> Path:
+    """A task's working directory, checked against allow_dirs after `..` and symlinks are resolved."""
     path = Path(os.path.expanduser(raw or ".")).resolve()
     allowed = [Path(os.path.expanduser(d)).resolve() for d in allow_dirs]
     if not any(path == a or a in path.parents for a in allowed):
