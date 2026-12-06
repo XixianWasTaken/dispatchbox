@@ -12,6 +12,7 @@ _RANGES = [(0, 59), (0, 23), (1, 31), (1, 12), (0, 7)]
 
 
 def _parse_field(text: str, lo: int, hi: int) -> set[int]:
+    """The values one field allows within lo..hi. A stepped single value `a/n` runs from a up to hi."""
     values: set[int] = set()
     for part in text.split(","):
         step = 1
