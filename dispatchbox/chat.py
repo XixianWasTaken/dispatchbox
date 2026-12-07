@@ -171,6 +171,7 @@ def status_line(run: dict[str, Any]) -> str:
 
 
 def decided_line(run: dict[str, Any]) -> str:
+    """The recorded choice and who made it. Chat deciders are stored as `platform:user_id`; only the id is shown."""
     d = run.get("decision") or {}
     who = str(d.get("by", "")).split(":", 1)[-1]
     return f"Decision: {d.get('choice', '')}" + (f" (by {who})" if who else "")
