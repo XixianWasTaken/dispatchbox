@@ -512,6 +512,7 @@ def build_prompt(run_id: int, spec: dict[str, Any], events: list[dict[str, Any]]
 
 
 def extract_summary(output: str) -> str:
+    """Take the last DISPATCHBOX_SUMMARY line; without one, fall back to the last non-marker line, cut to 500 chars."""
     for line in reversed(output.splitlines()):
         line = line.strip()
         if line.startswith(SUMMARY_MARK):
