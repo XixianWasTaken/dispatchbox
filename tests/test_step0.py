@@ -212,6 +212,11 @@ class Step0Units(unittest.TestCase):
         self.assertIsNone(extract_status("DISPATCHBOX_STATUS: maybe"))
         self.assertIsNone(extract_status("nothing"))
 
+    def test_extract_status_last_line_wins(self):
+        out = "DISPATCHBOX_STATUS: succeeded\nthen the push was rejected\n  DISPATCHBOX_STATUS: failed  \n"
+        self.assertEqual(extract_status(out), "failed")
+        self.assertIsNone(extract_status("DISPATCHBOX_STATUS: failed\nDISPATCHBOX_STATUS: unsure"))
+
     def test_retries_validation(self):
         with self.assertRaises(ValueError):
             load_config({"rules": [{"name": "a", "prompt": "p", "retries": -1}]})
