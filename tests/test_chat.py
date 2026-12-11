@@ -15,7 +15,6 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from unittest import mock
 
-from dispatchbox import chat as chat_mod
 from dispatchbox import feishu as feishu_mod
 from dispatchbox import slack as slack_mod
 from dispatchbox.chat import ChatError, adapters_from_env
