@@ -33,6 +33,7 @@ def esc(text: str) -> str:
 
 
 def link_md(link: str, label: str) -> str:
+    """A mrkdwn link, or "" when the hub has no public_url and link is only a path Slack can't open."""
     return f"<{link}|{label}>" if link.startswith(("http://", "https://")) else ""
 
 
