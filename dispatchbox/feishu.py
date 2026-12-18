@@ -51,6 +51,7 @@ def decrypt(encrypt_key: str, blob: str) -> bytes:
 
 
 def encryption_available() -> bool:
+    """Whether the optional 'cryptography' package, needed only when an Encrypt Key is set, is installed."""
     try:
         import cryptography.hazmat.primitives.ciphers  # noqa: F401
         return True
