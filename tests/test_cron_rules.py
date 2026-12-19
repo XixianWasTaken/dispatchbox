@@ -49,6 +49,13 @@ class RulesTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_duration("soon", 0)
 
+    def test_duration_units_and_bare_numbers(self):
+        self.assertEqual(parse_duration("90", 0), 90)
+        self.assertEqual(parse_duration(" 2 h ", 0), 7200)
+        self.assertEqual(parse_duration("1d", 0), 86400)
+        with self.assertRaises(ValueError):
+            parse_duration("1w", 0)
+
     def test_render(self):
         ctx = {"subject": "a#1", "payload": {"x": {"y": 3}, "list": [1]}}
         self.assertEqual(render("{subject} {payload.x.y} {payload.list} {missing}", ctx), "a#1 3 [1] {missing}")
