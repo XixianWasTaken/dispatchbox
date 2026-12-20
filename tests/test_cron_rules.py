@@ -23,6 +23,12 @@ class CronTest(unittest.TestCase):
         self.assertTrue(c.matches(datetime(2026, 11, 2, 0, 0)))   # a Monday
         self.assertFalse(c.matches(datetime(2026, 11, 3, 0, 0)))
 
+    def test_dom_alone_ignores_the_weekday(self):
+        c = Cron("0 0 15 * *")
+        self.assertTrue(c.matches(datetime(2026, 11, 15, 0, 0)))   # a Sunday
+        self.assertTrue(c.matches(datetime(2026, 12, 15, 0, 0)))   # a Tuesday
+        self.assertFalse(c.matches(datetime(2026, 11, 16, 0, 0)))
+
     def test_lists_and_stepped_start(self):
         c = Cron("5,10 0/6 * * *")
         self.assertTrue(c.matches(datetime(2026, 1, 1, 12, 10)))
