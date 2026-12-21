@@ -550,6 +550,7 @@ def _num(value: Any, kind: type) -> Any:
 
 
 def extract_decision(output: str) -> dict[str, Any] | None:
+    """Parse the last DISPATCHBOX_DECISION line as JSON; text that is not JSON becomes the question, with no options."""
     for line in reversed(output.splitlines()):
         line = line.strip()
         if line.startswith(DECISION_MARK):
